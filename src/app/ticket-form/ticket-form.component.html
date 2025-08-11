@@ -1,0 +1,36 @@
+<mat-card>
+  <h2 *ngIf="!ticketId">Nuevo Ticket</h2>
+  <h2 *ngIf="ticketId">Editar Ticket #{{ticketId}}</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <mat-form-field appearance="fill">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title">
+      <mat-error *ngIf="form.get('title')?.invalid">Requerido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+      <mat-error *ngIf="form.get('description')?.invalid">Requerido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="Open">Open</mat-option>
+        <mat-option value="InProgress">InProgress</mat-option>
+        <mat-option value="Closed">Closed</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Asignado A (email)</mat-label>
+      <input matInput formControlName="assignedTo">
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Guardar</button>
+    <button mat-button type="button" (click)="router.navigate(['/tickets'])">Cancelar</button>
+  </form>
+</mat-card>
+
+<app-ticket-history [ticketId]="ticketId"></app-ticket-history>

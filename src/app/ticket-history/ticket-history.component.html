@@ -1,0 +1,7 @@
+<mat-card *ngIf="history.length">
+  <h3>Historial</h3>
+  <div *ngFor="let h of history">
+    <p><strong>{{h.date | date:'short'}}</strong> - {{h.user}} - {{h.action}} <br/> {{h.note}}</p>
+    <mat-divider></mat-divider>
+  </div>
+</mat-card>

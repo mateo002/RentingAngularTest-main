@@ -1,0 +1,55 @@
+<div class="controls">
+  <button mat-raised-button color="primary" (click)="newTicket()">Nuevo Ticket</button>
+  <mat-form-field appearance="fill">
+    <mat-label>Estado</mat-label>
+    <mat-select [(value)]="filterStatus" (selectionChange)="applyFilters()">
+      <mat-option value="">Todos</mat-option>
+      <mat-option value="Open">Open</mat-option>
+      <mat-option value="InProgress">InProgress</mat-option>
+      <mat-option value="Closed">Closed</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Buscar</mat-label>
+    <input matInput [(ngModel)]="searchText" (ngModelChange)="applyFilters()" placeholder="texto...">
+  </mat-form-field>
+
+  <button mat-button (click)="clearFilters()">Limpiar</button>
+</div>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Título </th>
+    <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef> Estado </th>
+    <td mat-cell *matCellDef="let element"> <mat-chip [color]="colorFor(element.status)" selected>{{element.status}}</mat-chip> </td>
+  </ng-container>
+
+  <ng-container matColumnDef="assignedTo">
+    <th mat-header-cell *matHeaderCellDef> Asignado A </th>
+    <td mat-cell *matCellDef="let element"> {{element.assignedTo}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Acciones </th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button (click)="edit(element.id)"><mat-icon>edit</mat-icon></button>
+      <button mat-icon-button color="warn" *ngIf="auth.getRole() === 'Admin' || auth.getRole() === 'admin'" (click)="delete(element.id)"><mat-icon>delete</mat-icon></button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="10"></mat-paginator>
